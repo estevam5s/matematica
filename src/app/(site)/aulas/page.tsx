@@ -1,0 +1,3 @@
+import { Cabeca, Chamada } from "@/components/pecas"; import { ListaAulas } from "@/components/lista-aulas"; import { AULAS } from "@/lib/aulas"; import { meta } from "@/lib/site";
+export const metadata = meta("Aulas de matemática", "Aulas curtas do 1º ano ao cálculo, com figura interativa, erro comum e exercícios com resolução.", "/aulas");
+export default function P() { return <><Cabeca titulo="Uma ideia por aula" texto={`${AULAS.length} aulas em ordem. Cada uma leva de cinco a dez minutos e diz o que estudar antes.`} img="blocos" /><section className="pt"><div className="cx"><ListaAulas /></div></section><Chamada /></>; }

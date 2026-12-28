@@ -1,0 +1,2 @@
+import { AULAS } from "@/lib/aulas"; import { LEGAL } from "@/lib/legal"; import { SITE } from "@/lib/site";
+export default function sitemap() { return ["", "/aulas", "/exercicios", "/ferramentas", "/aplicacoes", "/historia", "/formulas", "/sobre", "/perguntas", "/contato", ...AULAS.map((a) => "/aulas/" + a.id), "/legal", ...LEGAL.map((l) => "/legal/" + l.id)].map((u) => ({ url: SITE + u, lastModified: "2026-12-28" })); }

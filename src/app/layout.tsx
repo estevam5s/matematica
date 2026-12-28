@@ -1,38 +1,7 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  title: "MathLearn - Ensino de Matemática Interativo",
-  description: "Plataforma completa de ensino de matemática do básico ao avançado, com lições interativas, exercícios práticos e história da matemática.",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="pt-BR">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Header />
-        {children}
-        <Footer />
-      </body>
-    </html>
-  );
-}
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { NOME, SITE } from "@/lib/site";
+import "./mat.css";
+export const metadata: Metadata = { metadataBase: new URL(SITE), title: { default: `${NOME}: matemática passo a passo, do 1º ano ao cálculo`, template: `%s | ${NOME}` }, description: "Aulas curtas de matemática em português, com figuras que você mexe, exercícios sem fim com resolução e painel de progresso. Gratuito.", applicationName: NOME, authors: [{ name: "Vagner Cordeiro" }, { name: "Estevam Souza" }], openGraph: { siteName: NOME, locale: "pt_BR", type: "website" }, twitter: { card: "summary_large_image" } };
+export const viewport: Viewport = { themeColor: "#29594B", width: "device-width", initialScale: 1 };
+export default function Raiz({ children }: { children: ReactNode }) { return <html lang="pt-BR" suppressHydrationWarning><body>{children}<script async src="https://sistemas.estevamsouza.com.br/m.js" data-s={new URL(SITE).host} /></body></html>; }

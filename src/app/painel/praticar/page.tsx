@@ -1,0 +1,3 @@
+import { AULA } from "@/lib/aulas"; import { Praticar } from "@/components/painel/telas"; import { rpc } from "@/lib/db"; import { dentro } from "@/lib/guarda"; import type { Painel } from "@/lib/tipos";
+export const metadata = { title: "Praticar" };
+export default async function P({ searchParams }: { searchParams: Promise<{ aula?: string; busca?: string }> }) { const { aula } = await searchParams, e = await dentro(), a = typeof aula === "string" && Object.hasOwn(AULA, aula) ? aula : undefined; return <Praticar key={a} inicial={a} nivel={e.nivel} p={await rpc<Painel>("painel", { eu: e.id })} />; }

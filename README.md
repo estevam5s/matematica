@@ -1,86 +1,63 @@
-# 🧮 MathLearn - Plataforma Interativa de Matemática
+<p align="center"><img src="docs/marca/logo.svg" width="88" alt="MathLearn"></p>
+<h1 align="center">MathLearn</h1>
+<p align="center">Matemática passo a passo, em português, do 1º ano ao cálculo.<br><a href="https://matematica-xi-ten.vercel.app">matematica-xi-ten.vercel.app</a></p>
 
-Uma plataforma educacional completa para ensino de matemática, cobrindo do Fundamental ao Avançado.
+## Sumário
 
-## 🌟 **Novo Conteúdo Educacional Avançado!**
+[O que tem](#o-que-tem) · [Como as questões funcionam](#como-as-questões-funcionam) · [Rodar](#rodar) · [Banco](#banco) · [Testes](#testes) · [Perguntas](#perguntas) · [Autores](#autores)
 
-### ✨ **4 Seções Interativas Completas:**
+## O que tem
 
-1. **📚 Conceitos Explicados Passo a Passo**
-   - **4 conceitos fundamentais**: Frações, Equações, Porcentagem, Geometria
-   - **Explicações detalhadas** em 4 passos numerados
-   - **4 abas por conceito**: Passo a Passo, História, Aplicações, Exercícios
-   - **Visualizações** com emojis e analogias práticas
+| | |
+|---|---|
+| Aulas | 33, em quatro níveis, com fórmula, quatro passos, erro comum e uso |
+| Exercícios | 88 tipos, com números sorteados, dica e resolução |
+| Figuras | 20, interativas, em SVG |
+| Ferramentas | calculadora, gráfico, 2º grau, frações, porcentagem, juros e medidas |
+| Painel | visão geral, aulas, prática, revisão, simulado, progresso, conquistas, histórico, anotações, turmas e conta |
+| Administração | resumo, pessoas, desempenho por aula, mensagens, avisos e registro |
 
-2. **🌍 Aplicações Práticas da Matemática**
-   - **6 áreas matemáticas** com exemplos do mundo real
-   - **Interface com abas**: Exemplos, História, Indústrias
-   - **Cases reais**: GPS, medicina, criptografia, economia
+O site funciona sem conta. A conta serve para guardar o progresso.
 
-3. **💼 Carreiras que Usam Matemática**
-   - **5 profissões detalhadas**: Cientista de Dados, Analista Quantitativo, etc.
-   - **Informações completas**: salários (R$ 80k-500k), crescimento, habilidades
-   - **Cases reais**: Como Netflix usa estatística, carros autônomos
+## Como as questões funcionam
 
-4. **🏛️ História da Matemática Timeline**
-   - **Timeline interativo** desde 3000 AC até 1940
-   - **Marcos históricos** com detalhes expansíveis
-   - **Conexão** entre descobertas antigas e aplicações modernas
+Cada questão é definida por uma aula e uma semente (`src/lib/questoes.ts`). A mesma semente monta sempre o mesmo enunciado. Por isso o servidor não confia no navegador: ele refaz a questão pela semente e corrige. A revisão usa a mesma ideia para devolver a questão exata que foi errada.
 
-## 🚀 **Funcionalidades**
+## Rodar
 
-- ✅ **Layout Responsivo** - Funciona em todos os dispositivos
-- ✅ **Sistema de Autenticação** - Login/cadastro com localStorage
-- ✅ **Calculadora Interativa** - Ferramenta de cálculo integrada
-- ✅ **Exercícios Práticos** - Problemas com soluções detalhadas
-- ✅ **Design Profissional** - Interface moderna e educativa
-- ✅ **Conteúdo Rico** - Explicações, história e aplicações práticas
+```bash
+npm install
+cp .env.example .env.local   # sem isso, o site abre e as contas não funcionam
+npm run dev
+```
 
-## � **Níveis de Ensino**
+Next.js 15, React 19 e CSS puro. Sem Tailwind e sem biblioteca de gráfico.
 
-- **Fundamental I** (1º ao 5º ano) - 45 lições
-- **Fundamental II** (6º ao 9º ano) - 60 lições  
-- **Ensino Médio** (1º ao 3º ano) - 75 lições
-- **Ensino Superior** - Matemática avançada
+## Banco
 
-## 💡 **Tecnologias**
+`banco/matematica.sql` cria as tabelas `mt_*`, as funções e o papel `matematica_app`. Pode ser rodado de novo sem perder dados. Para tornar alguém administrador:
 
-- **Next.js 15** - Framework React moderno
-- **TypeScript** - Tipagem estática
-- **Tailwind CSS** - Estilização utilitária
-- **Lucide React** - Ícones modernos
-- **Static Export** - Deploy otimizado
+```sql
+update mt_usuarios set admin = true where email = '...';
+```
 
-## 🌐 **Deploy**
+## Testes
 
-Site hospedado no Netlify com deploy automático via GitHub.
+```bash
+npm test                                     # contas, sorteio, leitura de números e calculadora
+node --experimental-strip-types testes/fluxo.mjs http://localhost:3000   # ponta a ponta, com navegador
+```
 
-**URL de Produção**: [MathLearn](https://cordeiro-matematica.netlify.app/)
+O segundo cria e apaga contas: use um banco local.
 
-## 📱 **Páginas Disponíveis**
+## Perguntas
 
-- **/** - Página inicial com todas as seções educativas
-- **/lessons** - Catálogo de lições por categoria
-- **/exercises** - Exercícios interativos
-- **/about** - Sobre a plataforma
-- **/achievements** - Sistema de conquistas
-- **/demo** - Demonstração interativa
+**Onde mudo um texto legal?** Em `src/lib/legal.ts`. Mudou o que é guardado, suba também `TERMOS` em `src/lib/tipos.ts`, porque o aceite é gravado com a versão.
 
-## 🎓 **Para Estudantes**
+**Como crio uma aula?** Acrescente em `src/lib/aulas.ts` e crie pelo menos uma forma de questão em `src/lib/questoes.ts`. O teste recusa aula sem exercício.
 
-- Explicações passo a passo de conceitos matemáticos
-- Exercícios práticos com soluções detalhadas
-- Contexto histórico fascinante
-- Aplicações no mundo real
-- Interface intuitiva e motivadora
+**A senha pode ser recuperada por e-mail?** Não. Cada conta recebe um código de recuperação no cadastro.
 
-## �‍🏫 **Para Educadores**
+## Autores
 
-- Conteúdo estruturado e pedagogicamente organizado
-- Exemplos práticos para usar em aula
-- Contexto histórico para enriquecer o ensino
-- Aplicações reais para motivar estudantes
-
----
-
-**Desenvolvido com ❤️ para tornar a matemática mais acessível e interessante!**
+Vagner Cordeiro e Estevam Souza, no Laboratório de Transformação Digital (LTD) da Estácio Florianópolis. Ver [AUTORES.md](AUTORES.md).

@@ -1,0 +1,3 @@
+import { notFound } from "next/navigation"; import { AULA } from "@/lib/aulas"; import { AulaPainel } from "@/components/painel/telas"; import { rpc, ler } from "@/lib/db"; import { dentro } from "@/lib/guarda"; import type { Painel } from "@/lib/tipos";
+export const metadata = { title: "Aula" };
+export default async function P({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; if (!Object.hasOwn(AULA, slug)) notFound(); const e = await dentro(), [p, n] = await Promise.all([rpc<Painel>("painel", { eu: e.id }), ler("notas", { usuario_id: e.id, aula: slug }, "texto")]); return <AulaPainel key={slug} id={slug} p={p} nota={n[0]?.texto ?? ""} />; }
