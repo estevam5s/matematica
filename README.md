@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/marca/logo.svg" width="88" alt="MathLearn"></p>
 <h1 align="center">MathLearn</h1>
-<p align="center">Matemática passo a passo, em português, do 1º ano ao cálculo.<br><a href="https://matematica-xi-ten.vercel.app">matematica-xi-ten.vercel.app</a></p>
+<p align="center">Matemática passo a passo, em português, do 1º ano ao cálculo.<br><a href="https://matematica.ltdestacio.com.br">matematica.ltdestacio.com.br</a></p>
 
 ## Sumário
 
