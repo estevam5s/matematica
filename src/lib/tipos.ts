@@ -1,4 +1,4 @@
-export const TERMOS = "2026-12-28";
+export const TERMOS = "2026-12-29";
 export type Eu = { id: string; nome: string; email: string; nivel: number; meta: number; papel: "aluno" | "professor"; admin: boolean; criado_em: string };
 export type Dia = { d: string; n: number; c: number; s: number };
 export type Resposta = { id: number; aula: string; semente: number; dada: string; certa: boolean; segundos: number; modo: string; criado_em: string };
